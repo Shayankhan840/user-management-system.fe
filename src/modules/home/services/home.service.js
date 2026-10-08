@@ -1,21 +1,18 @@
 import env from '../../../shared/url.js';
 
-const getBaseUrl = () => {
-    const raw = env.Base_URL || 'http://localhost:3000/api';
-    return raw.endsWith('/') ? raw.slice(0, -1) : raw;
-};
-
+// const token = localStorage.getItem("token");
+// console.log(token);
 export async function createNote(payload) {
     try {
-        const baseUrl = getBaseUrl();
-        const isFormData = typeof FormData !== 'undefined' && payload instanceof FormData;
-        const response = await fetch(`${baseUrl}/`, {
+        const response = await fetch(`${env.BASE_URL}notes/`, {
             method: 'POST',
-            headers: isFormData ? {} : {
+            headers: {
                 'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
             },
-            body: isFormData ? payload : JSON.stringify(payload),
+            body: JSON.stringify(payload),
         });
+
         return await response.json();
     } catch (error) {
         console.error('Failed to create note:', error);
@@ -25,11 +22,11 @@ export async function createNote(payload) {
 
 export async function getNotes(page = 1, limit = 5, search = '') {
     try {
-        const baseUrl = getBaseUrl();
-        const response = await fetch(`${baseUrl}?page=${page}&limit=${limit}&search=${encodeURIComponent(search)}`, {
+        const response = await fetch(`${env.BASE_URL}notes/?page=${page}&limit=${limit}&search=${search}`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
             },
         });
         return await response.json();
@@ -41,11 +38,12 @@ export async function getNotes(page = 1, limit = 5, search = '') {
 
 export async function deleteNote(id) {
     try {
-        const baseUrl = getBaseUrl();
-        const response = await fetch(`${baseUrl}/${id}`, {
+
+        const response = await fetch(`${env.BASE_URL}notes/${id}`, {
             method: 'DELETE',
             headers: {
                 'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
             },
         });
         return await response.json();
@@ -57,14 +55,14 @@ export async function deleteNote(id) {
 
 export async function updateNote(id, payload) {
     try {
-        const baseUrl = getBaseUrl();
-        const isFormData = typeof FormData !== 'undefined' && payload instanceof FormData;
-        const response = await fetch(`${baseUrl}/${id}`, {
-            method: 'PUT',
-            headers: isFormData ? {} : {
+
+        const response = await fetch(`${env.BASE_URL}notes/${id}`, {
+            method: 'PATCH',
+            headers: {
                 'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
             },
-            body: isFormData ? payload : JSON.stringify(payload),
+            body: JSON.stringify(payload),
         });
         return await response.json();
     } catch (error) {

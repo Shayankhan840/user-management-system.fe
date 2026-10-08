@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom"
-import Navbar from "../components/navabr"
+import Navbar from "../components/navbar"
 
-import Login from '../pages/login.jsx';
+import Login from '../pages/login';
 import SignUp from '../pages/sign-up.jsx';
 
 const BaseLayout = () => {
@@ -11,12 +11,12 @@ const BaseLayout = () => {
     </>
 }
 
-const notesRoutes = {
+const authRoutes = {
     path: '/',
     element: <BaseLayout />,
     children: [
         {
-            path: '/login',
+            path: '/',
             element: <Login />
         },
         {
@@ -26,4 +26,4 @@ const notesRoutes = {
     ]
 }
 
-export default notesRoutes;
+export default authRoutes;

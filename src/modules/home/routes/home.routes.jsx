@@ -1,8 +1,10 @@
-import { Outlet, createBrowserRouter } from "react-router-dom"
-import Navbar from "../components/navabr.jsx"
-import NotesPage from "../page/notes.jsx";
+import { Outlet } from "react-router-dom"
+import Navbar from "../components/navbar.jsx"
+import HomePage from "../page/home.jsx";
+// import ProtectedRoute from '../../../routes/protected.routes.jsx';
 
 const BaseLayout = () => {
+
     return <>
         <Navbar />
         <Outlet />
@@ -10,12 +12,16 @@ const BaseLayout = () => {
 }
 
 const notesRoutes = {
-    path: '/',
+    path: '/home',
     element: <BaseLayout />,
     children: [
         {
-            path: '/notes',
-            element: <NotesPage />
+            index: true,
+            element: (
+                // <ProtectedRoute>
+                    <HomePage />
+                // </ProtectedRoute>
+            )
         }
     ]
 }

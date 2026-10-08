@@ -1,9 +1,9 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import notesRoutes from "../modules/notes/routes/notes.routes.jsx"
+import homeRoutes from "../modules/home/routes/home.routes.jsx"
 import authRoutes from '../modules/auth/routes/auth.routes.jsx';
+import socailRoute from '../modules/socail/routes/socail.route.jsx';
 
-
-const routes = [notesRoutes, authRoutes];
+const routes = [homeRoutes, authRoutes, socailRoute];
 const router = createBrowserRouter(routes);
 
 
