@@ -23,12 +23,15 @@ export async function loginUser(payload) {
     });
 
     const data = await response.json();
-
+    console.log(data.user.email);
     if (!response.ok) {
         throw new Error(data.error || "Login failed");
     }
-    if (data.token) {
+
+    if (data) {
         localStorage.setItem('token', data.token);
+        localStorage.setItem('User', data.user.email);
+
     }
 
     return data;
@@ -36,4 +39,5 @@ export async function loginUser(payload) {
 
 export function logoutUser() {
     localStorage.removeItem('token');
+    localStorage.removeItem('User');
 }

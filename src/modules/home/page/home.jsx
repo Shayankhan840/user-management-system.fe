@@ -62,8 +62,8 @@ const Home = () => {
     setEditingId(note.id);
     setTitle(note.title);
     setContent(note.content);
-
   };
+
 
   return (
     <main className="p-5 max-w-3xl mx-auto flex flex-col gap-8">

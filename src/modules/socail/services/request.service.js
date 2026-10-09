@@ -38,13 +38,14 @@ export async function getReq() {
     return data;
 }
 
-export async function UpdateReq() {
+export async function UpdateReq(payload) {
     const response = await fetch(`${env.BASE_URL}request/update`, {
         method: 'PATCH',
         headers: {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${token}`
         },
+         body: JSON.stringify(payload)
     });
 
     const data = await response.json();
