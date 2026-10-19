@@ -19,6 +19,7 @@ const Request = () => {
             email,
             status
         }
+        
         try {
             const res = await UpdateReq(payload);
 

@@ -1,7 +1,8 @@
 import env from '../../../shared/url.js';
 
-// const token = localStorage.getItem("token");
+const token = localStorage.getItem("token");
 // console.log(token);
+
 export async function createNote(payload) {
     try {
         const response = await fetch(`${env.BASE_URL}notes/`, {

@@ -2,7 +2,7 @@ import env from '../../../shared/url.js';
 
 export async function createNote(payload) {
     try {
-        const response = await fetch(`${env.Base_URL}/`, {
+        const response = await fetch(`${env.BASE_URL}/`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -19,7 +19,7 @@ export async function createNote(payload) {
 
 export async function getNotes(page = 1, limit = 5, search = '') {
     try {
-        const response = await fetch(`${env.Base_URL}?page=${page}&limit=${limit}&search=${search}`, {
+        const response = await fetch(`${env.BASE_URL}?page=${page}&limit=${limit}&search=${search}`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
@@ -34,7 +34,7 @@ export async function getNotes(page = 1, limit = 5, search = '') {
 
 export async function deleteNote(id) {
     try {
-        const response = await fetch(`${env.Base_URL}/${id}`, {
+        const response = await fetch(`${env.BASE_URL}/${id}`, {
             method: 'DELETE',
             headers: {
                 'Content-Type': 'application/json',
@@ -50,7 +50,7 @@ export async function deleteNote(id) {
 
 export async function updateNote(id, payload) {
     try {
-        const response = await fetch(`${env.Base_URL}/${id}`, {
+        const response = await fetch(`${env.BASE_URL}/${id}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
