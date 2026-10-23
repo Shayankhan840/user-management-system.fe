@@ -10,7 +10,7 @@ const Home = () => {
 
 
   const [title, setTitle] = useState('');
-  // const [totalNotes, setTotalNotes] = (0);
+  
   const [content, setContent] = useState('');
   const [editingId, setEditingId] = useState(null);
 

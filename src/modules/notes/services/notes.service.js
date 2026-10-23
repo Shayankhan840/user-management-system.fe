@@ -1,11 +1,15 @@
 import env from '../../../shared/url.js';
 
+const token = localStorage.getItem("token");
+console.log("howe ka token:", token);
+
 export async function createNote(payload) {
     try {
         const response = await fetch(`${env.BASE_URL}/`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
             },
             body: JSON.stringify(payload),
         });
@@ -23,6 +27,7 @@ export async function getNotes(page = 1, limit = 5, search = '') {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
             },
         });
         return await response.json();
@@ -38,7 +43,8 @@ export async function deleteNote(id) {
             method: 'DELETE',
             headers: {
                 'Content-Type': 'application/json',
-            },
+                'Authorization': `Bearer ${token}`
+            }
         });
         return await response.json();
     } catch (error) {
@@ -54,6 +60,7 @@ export async function updateNote(id, payload) {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
             },
             body: JSON.stringify(payload),
         });

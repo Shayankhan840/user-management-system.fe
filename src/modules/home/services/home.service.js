@@ -1,7 +1,7 @@
 import env from '../../../shared/url.js';
 
 const token = localStorage.getItem("token");
-// console.log(token);
+console.log("howe ka token:", token);
 
 export async function createNote(payload) {
     try {
