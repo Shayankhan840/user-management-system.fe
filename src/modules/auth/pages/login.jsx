@@ -14,12 +14,14 @@ const Login = () => {
 
     const handleSubmit = async (event) => {
         event.preventDefault();
-        setError('');
         setIsLoading(true);
 
         try {
-            await loginUser(payload);
+            const res = await loginUser(payload);
+            console.log("login res:", res)
             navigate('/home');
+
+
         } catch (err) {
             setError(err.message || 'Unable to log in. Please try again.');
         } finally {

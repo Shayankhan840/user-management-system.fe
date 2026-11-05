@@ -1,37 +1,29 @@
 import env from '../../../shared/url.js';
 
+import { customFetch } from '../../../shared/utils/apiClient.js';
+// Path apne hisaab se check kar lijiyega
+
 export async function signupUser(payload) {
-    const response = await fetch(`${env.BASE_URL}users/sign-up`, {
+
+    return await customFetch('users/sign-up', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
     });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-        throw new Error(data.error || "Signup failed");
-    }
-    return data;
 }
 
 export async function loginUser(payload) {
-    const response = await fetch(`${env.BASE_URL}auth/sign-in`, {
+    const data = await customFetch('auth/sign-in', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
     });
 
-    const data = await response.json();
-    console.log(data.user.email);
-    if (!response.ok) {
-        throw new Error(data.error || "Login failed");
-    }
+    console.log('data', data);
+
+    console.log("email", data?.user?.email);
 
     if (data) {
         localStorage.setItem('token', data.token);
-        localStorage.setItem('User', data.user.email);
-
+        localStorage.setItem('User', data.user.email); // User ka email save kar liya
     }
 
     return data;
