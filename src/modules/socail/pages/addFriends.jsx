@@ -1,35 +1,39 @@
 import React from 'react'
+import { getAllUsers as get } from '../../user/services/user.service.js';
+import { createReq as create } from '../services/request.service.js';
 import { useState, useEffect } from 'react';
 
 const addFriends = () => {
-    const [first, setFirst] = useState(second)
+    const [users, setUsers] = useState([])
+    const fetchMyRequests = async () => {
+        const res = await get();
+        console.log("this is response from fe:", res);
+        console.log('this is res.user', res.users);
+        setUsers(res.users || []);
+    };
+    useEffect(() => {
+        fetchMyRequests();
+    }, []);
+
     return (
         <main className="p-5 max-w-3xl mx-auto flex flex-col gap-8">
-            <h1 className="text-2xl font-bold text-center">Requests</h1>
+            <h1 className="text-2xl font-bold text-center">Users</h1>
             <section className="flex flex-col gap-4">
-                {requests.length === 0 ? (
-                    <p>No Request found.</p>
+                {users.length === 0 ? (
+                    <p>No users found.</p>
                 ) : (
-                    requests.map((req) => (
-                        <div key={req.id} className="border border-black  p-4 bg-white">
-                            <h3 className="font-bold text-lg">{req.sender}</h3>
-                            <p className="mb-3">{ }</p>
-                            <div className="flex  gap-1">
-                                <button
-                                    onClick={() => updateReqStatus(email, "accept")}
-                                    className="bg-yellow-400 px-3 py-1 text-sm border border-black"
-                                >
-                                    Send
-                                </button>
-
-                            </div>
+                    users.map((user) => (
+                        <div key={user.id ?? user.email} className="flex items-center justify-between border border-black p-4 bg-white">
+                            <p>{user.email}</p>
+                            <button onClick={() => create({ email: user.email })} className="bg-amber-300 p-2 rounded-2xl">
+                                Send request
+                            </button>
                         </div>
                     ))
                 )}
             </section>
-
-        </main>
+        </main >
     )
 }
 
-export default addFriends
+export default addFriends;

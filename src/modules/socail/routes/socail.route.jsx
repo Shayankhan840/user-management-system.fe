@@ -5,6 +5,8 @@ import RequestPage from "../pages/request.jsx";
 // import request from './../pages/request';
 import FriendsPage from '../pages/friends.jsx';
 
+import AddFriends from './../pages/addFriends';
+
 const BaseLayout = () => {
 
     return <>
@@ -24,6 +26,10 @@ const socailRoute = {
         {
             path: '/dashboard/friends',
             element: <FriendsPage />
+        },
+        {
+            path: '/dashboard/add-friends',
+            element: <AddFriends />
         }
 
     ]

@@ -10,14 +10,14 @@ const Home = () => {
 
 
   const [title, setTitle] = useState('');
-  
+
   const [content, setContent] = useState('');
   const [editingId, setEditingId] = useState(null);
-
   const [addNote, isAddNote] = useState(false);
 
   const fetchMyNotes = async () => {
     const res = await getNotes(page, limit, search);
+    console.log("res", res);
     setNotes(res.notes.data || []);
   };
 
@@ -44,23 +44,25 @@ const Home = () => {
     event.preventDefault();
 
     const payload = { title, content };
-
+  console.log(editingId);
     if (editingId) {
+      
       await updateNote(editingId, payload);
-      isAddNote(true);
-
       setEditingId(null);
     } else {
       await createNote(payload);
     }
     setTitle('');
     setContent('');
+    isAddNote(false);
     fetchMyNotes();
   };
 
   const handleEditClick = (note) => {
+    isAddNote(true);
     setEditingId(note.id);
     setTitle(note.title);
+    isAddNote(true);
     setContent(note.content);
   };
 
@@ -94,7 +96,7 @@ const Home = () => {
             className="border border-black p-2 h-24"
           />
           <div className="flex gap-2">
-            <button type="submit" className="border px-4 py-2 flex-1">
+            <button type="submit" onClick={() => {}} className="border px-4 py-2 flex-1">
               {editingId ? 'Save Changes' : 'Create Note'}
             </button>
 

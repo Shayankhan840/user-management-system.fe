@@ -12,7 +12,7 @@ const navbar = () => {
                     <NavLink to="/home" className="border border-black rounded-xl p-1 ">
                         Home
                     </NavLink>
-                    {location.pathname == '/dashboard/friends' && (<NavLink to="/add-friends" className="border border-black rounded-xl p-1 ">
+                    {location.pathname == '/dashboard/friends' && (<NavLink to="/dashboard/add-friends" className="border border-black rounded-xl p-1 ">
                         Add friends
                     </NavLink>)}
                     <NavLink to="/dashboard/friends" className="border border-black rounded-xl p-1 ">

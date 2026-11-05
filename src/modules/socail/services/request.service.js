@@ -2,6 +2,7 @@ import env from '../../../shared/url.js';
 const token = localStorage.getItem("token");
 
 export async function createReq(payload) {
+    console.log("Service:create Req");
     const response = await fetch(`${env.BASE_URL}request/create`, {
         method: 'POST',
         headers: {
@@ -12,7 +13,7 @@ export async function createReq(payload) {
     });
 
     const data = await response.json();
-
+    console.log(data);
     if (!response.ok) {
         throw new Error(data.error || "Login failed");
     }
@@ -64,7 +65,7 @@ export async function UpdateReq(payload) {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${token}`
         },
-         body: JSON.stringify(payload)
+        body: JSON.stringify(payload)
     });
 
     const data = await response.json();
