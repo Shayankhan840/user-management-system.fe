@@ -1,20 +1,13 @@
-import env from '../../../shared/url';
-const token = localStorage.getItem("token");
+import { customFetch } from '../../../shared/utils/apiClient.js';
+
 export async function getAllUsers() {
-    const response = await fetch(`${env.BASE_URL}users/all`, {
-        method: 'GET',
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-        },
-    });
+    try {
+        return await customFetch('users/all', {
+            method: 'GET'
+        })
 
-    const data = await response.json();
-    console.log("this is a service data:", data);
-
-    if (!response.ok) {
-        throw new Error(data.error || "failed");
+    } catch (error) {
+        console.error('Failed to delete note:', error);
+        return;
     }
-
-    return data;
 }
