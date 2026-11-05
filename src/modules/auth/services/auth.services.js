@@ -19,11 +19,14 @@ export async function loginUser(payload) {
 
     console.log('data', data);
 
-    console.log("email", data?.user?.email);
+    // console.log("email", data?.user?.email);
 
-    if (data) {
+    if (data && data.token) {
         localStorage.setItem('token', data.token);
-        localStorage.setItem('User', data.user.email); // User ka email save kar liya
+
+        if (data.user && data.user.email) {
+            localStorage.setItem('User', data.user.email);
+        }
     }
 
     return data;

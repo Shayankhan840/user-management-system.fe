@@ -19,11 +19,15 @@ const Login = () => {
         try {
             const res = await loginUser(payload);
             console.log("login res:", res)
+            if (!res || !res.token || res.errorStatus === true) {
+                throw new Error(res.message || res.error || "Invalid login credentials.");
+            }
             navigate('/home');
 
 
         } catch (err) {
-            setError(err.message || 'Unable to log in. Please try again.');
+            console.log("error from the login page", err);
+            setError(err.message || err.details.message || 'Unable to log in. Please try again.');
         } finally {
             setIsLoading(false);
         }
