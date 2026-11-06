@@ -44,9 +44,9 @@ const Home = () => {
     event.preventDefault();
 
     const payload = { title, content };
-  console.log(editingId);
+    console.log(editingId);
     if (editingId) {
-      
+
       await updateNote(editingId, payload);
       setEditingId(null);
     } else {
@@ -96,7 +96,7 @@ const Home = () => {
             className="border border-black p-2 h-24"
           />
           <div className="flex gap-2">
-            <button type="submit" onClick={() => {}} className="border px-4 py-2 flex-1">
+            <button type="submit" onClick={() => { }} className="border px-4 py-2 flex-1">
               {editingId ? 'Save Changes' : 'Create Note'}
             </button>
 
@@ -107,6 +107,7 @@ const Home = () => {
                 onClick={() => {
                   setEditingId(null);
                   setTitle('');
+                  isAddNote(false);
                   setContent('');
                 }}
                 className="border px-4 py-2"

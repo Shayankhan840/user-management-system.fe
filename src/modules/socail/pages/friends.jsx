@@ -22,7 +22,7 @@ const friends = () => {
                 ) : (
                     frnds.map((req) => (
                         <div key={req.id} className="border border-black  p-4 bg-white">
-                            <h3 className="font-bold text-lg">{req.sender}</h3>
+                            <h3 className="font-bold text-lg">{req.email}</h3>
                             <p className="mb-3"></p> 
                         </div>
                     ))
