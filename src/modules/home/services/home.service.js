@@ -13,6 +13,17 @@ export async function createNote(payload) {
     }
 }
 
+export async function sharedNote(payload) {
+    try {
+        return await customFetch('shared/create', {
+            method: 'POST',
+            body: JSON.stringify(payload),
+        });
+    } catch (error) {
+        console.error("failed to share notes")
+    }
+}
+
 export async function getNotes(page = 1, limit = 5, search = '') {
     try {
         // 401 check aur token nikalne ka logic ab apiClient mein chala gaya hai

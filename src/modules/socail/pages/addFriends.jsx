@@ -9,8 +9,16 @@ const addFriends = () => {
         const res = await get();
         console.log("this is response from fe:", res);
         console.log('this is res.user', res.users);
+        setUsers(res.user);
+
         setUsers(res.users || []);
     };
+    const handleSendReq = (email) => {
+        const isSuccess = create({ email: email })
+        if (isSuccess) {
+            setUsers(prevUsers => prevUsers.filter(user => user.email !== email));
+        }
+    }
     useEffect(() => {
         fetchMyRequests();
     }, []);
@@ -25,7 +33,7 @@ const addFriends = () => {
                     users.map((user) => (
                         <div key={user.id ?? user.email} className="flex items-center justify-between border border-black p-4 bg-white">
                             <p>{user.email}</p>
-                            <button onClick={() => create({ email: user.email })} className="bg-amber-300 p-2 rounded-2xl">
+                            <button onClick={() => handleSendReq(user.email)} className="bg-amber-300 p-2 rounded-2xl">
                                 Send request
                             </button>
                         </div>

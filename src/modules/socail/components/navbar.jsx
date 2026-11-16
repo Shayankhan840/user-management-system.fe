@@ -6,6 +6,7 @@ const navbar = () => {
     const location = useLocation();
     return (
         <header className="">
+
             <nav className="flex w-full items-center justify-between gap-4 p-5">
                 <h1 className="text-xl font-bold">User Management System</h1>
                 <div className="flex items-center gap-4">
