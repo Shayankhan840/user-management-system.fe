@@ -25,7 +25,10 @@ const Login = () => {
         try {
             const res = await loginUser({ email, password });
 
-            if (!res || !res.token || res.errorStatus === true) {
+
+            console.log('Login response:', res);
+
+            if (!res  || res.errorStatus === true) {
                 throw new Error(
                     res?.message || res?.error || 'Invalid login credentials.'
                 );

@@ -1,11 +1,11 @@
 import react from 'react'
 
 import { NavLink, useNavigate } from 'react-router-dom';
-import { logoutUser } from '../../auth/services/auth.services.js';
+// import { logoutUser } from '../../auth/services/auth.services.js';
 const navbar = () => {
     const navigate = useNavigate();
     function handldeClick() {
-        logoutUser();
+        // logoutUser();
         navigate('/');
     }
     return (
@@ -24,9 +24,9 @@ const navbar = () => {
                         </NavLink>
                     </div>
 
-                    <button onClick={handldeClick}>
+                    {/* <button onClick={handldeClick}>
                         Logout
-                    </button>
+                    </button> */}
                 </div>
             </nav>
         </div>

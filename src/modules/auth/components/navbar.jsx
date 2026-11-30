@@ -1,6 +1,6 @@
 import React from 'react'
 import { NavLink } from 'react-router-dom';
-import { logoutUser } from '../services/auth.services.js';
+// import { logoutUser } from '../services/auth.services.js';
 
 const navbar = () => {
     return (

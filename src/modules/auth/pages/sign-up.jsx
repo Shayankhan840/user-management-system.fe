@@ -16,7 +16,7 @@ const SignUp = () => {
 
         try {
             const res = await signupUser(formData);
-
+               
             if (!res || res.success === false) {
                 throw new Error(res.message || res.error || "Signup failed.");
             }
